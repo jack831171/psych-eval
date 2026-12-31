@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="referrer" content="no-referrer">
+  <title>PsychEval · 精神科情境評估</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./app.css">
+  <script src="./app.js" type="module"></script>
+</head>
+<body>
+  <a class="skip-link" href="#scenario">跳至情境輸入</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">ψ</span><span lang="en">PsychEval</span></div>
+      <span class="brand-caption">研究原型</span>
+      <span class="service-status" id="service-status" role="status"><span class="status-dot" aria-hidden="true"></span><span id="service-label">連線中</span></span>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>精神科情境評估</h1>
+        <p>僅供虛構情境模擬，未經臨床驗證。請勿輸入真實病歷。</p>
+      </div>
+      <div class="signal-art" aria-hidden="true"><div class="signal-wave"></div></div>
+    </div>
+    <div class="workspace">
+      <section class="card input-card" aria-labelledby="input-title">
+        <div class="section-head">
+          <span class="icon-tile"><span class="draw-icon edit-icon" aria-hidden="true"></span></span>
+          <h2 id="input-title">臨床情境</h2>
+        </div>
+        <form id="case-form" class="input-body" autocomplete="off">
+          <fieldset class="examples">
+            <legend>載入虛構案例</legend>
+            <div class="chip-row">
+              <button type="button" class="sample" data-example="mood">情緒與睡眠</button>
+              <button type="button" class="sample" data-example="cognition">急性混亂</button>
+              <button type="button" class="sample" data-example="safety">自傷意念</button>
+              <button type="button" class="sample" data-example="collateral">自述與家屬說法分歧</button>
+              <button type="button" class="sample" data-example="akathisia">加藥後坐立難安</button>
+            </div>
+          </fieldset>
+          <div class="field">
+            <div class="label-row">
+              <label for="scenario">情境描述</label>
+              <button type="button" id="clear" class="text-action" disabled>清除</button>
+            </div>
+            <textarea id="scenario" name="scenario" rows="6" required aria-describedby="scenario-tip scenario-count" placeholder="輸入年齡、就診場域、症狀時序、用藥或物質使用，以及已知的安全風險。"></textarea>
+            <div class="field-meta"><span id="scenario-tip">僅限虛構案例。</span><span id="scenario-count">0 / 8,000</span></div>
+          </div>
+          <div class="field followup-field" id="followup-field" hidden>
+            <label for="followup">補充資料與旁證 <span>選填</span></label>
+            <textarea id="followup" rows="3" aria-describedby="followup-tip" placeholder="例如：誰提供了新資料？這件事發生在何時？"></textarea>
+            <p id="followup-tip">送出後會併入原情境重新評估，並和初次的處置時效對照。</p>
+          </div>
+          <div class="clinician-assessment">
+            <label><input type="checkbox" id="clinician-immediate" aria-describedby="clinician-tip" disabled>
+              <span>臨床人員已確認需要立即安全或醫療處置</span>
+            </label>
+            <small id="clinician-tip">選填。空白表示尚未提供這項臨床判斷。</small>
+          </div>
+          <fieldset class="mode-field">
+            <legend>評估模式</legend>
+            <div class="mode-options">
+              <label class="mode-option">
+                <input type="radio" name="mode" value="local" id="local-mode" checked>
+                <span><strong>本機規則</strong><small id="local-detail">無需 API 金鑰</small></span>
+              </label>
+              <label class="mode-option">
+                <input type="radio" name="mode" value="ai" id="ai-mode" disabled>
+                <span><strong>AI 綜合評估</strong><small id="ai-detail">確認連線中</small></span>
+              </label>
+            </div>
+            <p class="privacy-note" id="ai-notice" hidden>執行 AI 評估會將情境與補充資料送至 OpenAI。僅限虛構情境。</p>
+          </fieldset>
+          <p id="form-error" class="error" role="alert" hidden></p>
+          <button type="submit" id="evaluate" class="primary-button"><span id="submit-icon" class="pulse-icon" aria-hidden="true"></span><span id="submit-label">產生評估</span></button>
+        </form>
+      </section>
+      <section class="card report-card" id="report" aria-labelledby="report-title">
+        <div class="section-head report-head">
+          <span class="icon-tile sage"><span class="draw-icon document-icon" aria-hidden="true"></span></span>
+          <h2 id="report-title" tabindex="-1">評估報告</h2>
+          <button type="button" class="copy-button" id="copy" hidden>複製報告</button>
+        </div>
+        <aside id="prior-alert" class="prior-alert" role="status" hidden></aside>
+        <div id="empty-view" class="empty-view">
+          <div class="paper-art" aria-hidden="true">
+            <span class="paper-back"></span><span class="paper-front"><i></i><i></i><i></i></span>
+            <span class="paper-plus">+</span>
+          </div>
+          <h3>等待臨床情境</h3>
+          <p>輸入情境或載入案例後，按「產生評估」。</p>
+          <ul class="outline" aria-label="報告涵蓋項目">
+            <li><span class="outline-icon" aria-hidden="true">!</span>安全警訊與立即處置</li>
+            <li><span class="outline-icon" aria-hidden="true">±</span>鑑別診斷與判斷依據</li>
+            <li><span class="outline-icon" aria-hidden="true">↗</span>追問、檢查與治療方向</li>
+          </ul>
+        </div>
+        <div id="busy-view" class="busy-view" hidden><span class="spinner" aria-hidden="true"></span><p>正在整理情境與臨床依據…</p></div>
+        <div id="report-body" class="report-body" hidden></div>
+      </section>
+    </div>
+    <details class="research-panel">
+      <summary>研究與評估方法</summary>
+      <p>下列研究說明安全測試、精神科情境評估及臨床覆核的方法。個案治療指引列在各份報告中。</p>
+      <ul>
+        <li><a href="https://openai.com/index/introducing-mentalhealthbench/" target="_blank" rel="noopener noreferrer">OpenAI · MentalHealthBench</a>　心理健康情境的回應評估</li>
+        <li><a href="https://www.anthropic.com/news/protecting-well-being-of-users" target="_blank" rel="noopener noreferrer">Anthropic · Protecting user well-being</a>　辨識心理困擾並支持使用者取得真人協助</li>
+        <li><a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_safety_report.pdf" target="_blank" rel="noopener noreferrer">Google DeepMind · Gemini 安全報告</a>　模型安全評估方法與限制</li>
+        <li><a href="https://doi.org/10.1038/s41746-026-02582-w" target="_blank" rel="noopener noreferrer">npj Digital Medicine · PsychiatryBench</a>　精神科情境中的模型表現</li>
+        <li><a href="https://www.nice.org.uk/guidance/htg756" target="_blank" rel="noopener noreferrer">NICE · Limbic Access 與 Wysa</a>　數位轉介與初評資料的證據要求</li>
+      </ul>
+      <p>完整研究對照與版本說明請見專案內的 <code>docs/evidence.md</code>。</p>
+    </details>
+    <footer>本原型供教學與軟體測試使用，不適用於真實個案的診斷、分流或處方。</footer>
+  </main>
+  <div class="sr-only" aria-live="polite" role="status" id="announcement"></div>
+  <dialog id="copy-dialog">
+    <h2>複製評估報告</h2>
+    <label for="copy-text">選取文字後，即可複製。</label>
+    <textarea id="copy-text" readonly rows="9"></textarea>
+    <form method="dialog"><button class="copy-button">關閉</button></form>
+  </dialog>
+</body>
+</html>

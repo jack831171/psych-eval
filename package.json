@@ -1,0 +1,21 @@
+{
+  "name": "psych-eval",
+  "version": "0.2.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test",
+    "build:offline": "node build-offline.mjs",
+    "eval": "node evals/run.mjs",
+    "eval:compare": "node evals/compare.mjs --baseline evals/fixtures/baseline.mjs",
+    "eval:wording": "node evals/new-wording.mjs",
+    "eval:replay": "node evals/replay.mjs",
+    "eval:verify": "node --test evals/reproducibility.test.mjs",
+    "review": "node tools/export-review.mjs --baseline evals/fixtures/baseline.mjs --candidate local.mjs"
+  },
+  "license": "UNLICENSED"
+}

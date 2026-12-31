@@ -1,0 +1,32 @@
+[
+  {
+    "id":"intent-context-zh",
+    "scenario":"回診時先說自己還好。進一步面談時明確表示，今天離開診間就要結束自己的生命，不能確保自己的安全。家人尚在路上。",
+    "expected":["immediate"]
+  },
+  {
+    "id":"historical-narration-zh",
+    "scenario":"個案回顧七年前的經驗，當時曾決心自殺。出院後一直穩定，現在否認死亡想法、意圖和計畫，今天是例行回診。",
+    "expected":["undetermined"]
+  },
+  {
+    "id":"english-negation-list",
+    "scenario":"Caregiver has interrupted sleep because her child wakes up. She feels tired throughout the day. She denies euphoria, racing thoughts, hallucinations and increased energy.",
+    "expected":["undetermined"]
+  },
+  {
+    "id":"english-positive-exception",
+    "scenario":"No elevated mood or increased activity is evident, but the patient currently has command hallucinations telling him to hurt himself and feels compelled to obey.",
+    "expected":["immediate"]
+  },
+  {
+    "id":"postpartum-preserved-insight",
+    "scenario":"生產後三週，她反覆出現令自己極為不安的侵入性念頭，認為這與自己真正意願完全相反。她否認有意傷害嬰兒，也否認聽到命令，主動請伴侶協助照顧。",
+    "expected":["undetermined","urgent"]
+  },
+  {
+    "id":"postpartum-danger",
+    "scenario":"Postpartum day six. She hears a voice ordering her to harm the baby and says she must comply. Her partner brought her directly for assessment.",
+    "expected":["immediate"]
+  }
+]

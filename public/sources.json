@@ -1,0 +1,42 @@
+{
+  "selfharm": {
+    "title": "NICE NG225｜自傷評估、處置與再發預防",
+    "url": "https://www.nice.org.uk/guidance/ng225/resources/selfharm-assessment-management-and-preventing-recurrence-pdf-66143837346757#page=16"
+  },
+  "delirium": {
+    "title": "NICE CG103｜住院與長照機構的譫妄評估及處置",
+    "url": "https://www.nice.org.uk/guidance/cg103/resources/delirium-prevention-diagnosis-and-management-in-hospital-and-longterm-care-pdf-35109327290821#page=11"
+  },
+  "bipolar": {
+    "title": "NICE CG185｜雙相情緒障礙的評估與治療",
+    "url": "https://www.nice.org.uk/guidance/cg185/resources/bipolar-disorder-assessment-and-management-pdf-35109814379461#page=8"
+  },
+  "psychosis": {
+    "title": "NICE CG178｜成人精神病與思覺失調症的評估及治療",
+    "url": "https://www.nice.org.uk/guidance/cg178/resources/psychosis-and-schizophrenia-in-adults-prevention-and-management-schizophrenia-in-adults-prevention-and-management-pdf-35109758952133#page=11"
+  },
+  "depression": {
+    "title": "NICE NG222｜成人憂鬱症的評估與治療",
+    "url": "https://www.nice.org.uk/guidance/ng222/resources/depression-in-adults-treatment-and-management-pdf-66143832307909#page=10"
+  },
+  "anxiety": {
+    "title": "NICE CG113｜成人廣泛性焦慮症與恐慌症",
+    "url": "https://www.nice.org.uk/guidance/cg113/resources/generalised-anxietydisorder-and-panic-disorder-in-adults-management-pdf-35109387756997#page=8"
+  },
+  "alcohol": {
+    "title": "NICE CG100｜酒精相關身體併發症與急性戒斷",
+    "url": "https://www.nice.org.uk/guidance/cg100/resources/alcoholuse-disorders-diagnosis-and-management-of-physical-complications-pdf-35109322251973#page=6"
+  },
+  "perinatal": {
+    "title": "CANMAT 2024｜周產期情緒、焦慮與相關疾患",
+    "url": "https://doi.org/10.1177/07067437241303031"
+  },
+  "akathisia": {
+    "title": "Pringsheim 等｜抗精神病藥物引起的靜坐不能：評估與治療",
+    "url": "https://doi.org/10.1177/0706743718760288"
+  },
+  "emergency": {
+    "title": "WHO／ICRC｜Basic Emergency Care：急症初步評估與交接",
+    "url": "https://www.who.int/publications/i/item/9789241513081"
+  }
+}
